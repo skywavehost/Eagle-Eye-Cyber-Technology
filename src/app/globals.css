@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Color System */
+    --color-background-primary: #0a0e1a;
+    --color-background-secondary: #111827;
+    --color-background-elevated: #1f2937;
+
+    --color-primary: #06b6d4;
+    --color-primary-bright: #22d3ee;
+    --color-primary-glow: rgba(6, 182, 212, 0.3);
+
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #d1d5db;
+    --color-text-tertiary: #9ca3af;
+
+    /* Spacing */
+    --section-padding: 7.5rem;
+    --section-padding-mobile: 4rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background-primary text-text-primary;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  /* Section */
+  .section {
+    @apply py-20 lg:py-32;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-8 py-4 font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background-primary;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary to-blue-500 text-white hover:shadow-lg hover:shadow-primary-glow hover:-translate-y-0.5 focus:ring-primary;
+  }
+
+  .btn-secondary {
+    @apply btn border-2 border-primary text-primary hover:bg-primary hover:text-background-primary focus:ring-primary;
+  }
+
+  .btn-ghost {
+    @apply btn text-primary hover:text-primary-bright hover:underline;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-background-elevated border border-border rounded-xl p-8 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-primary hover:shadow-xl hover:shadow-black/50 hover:-translate-y-1;
+  }
+
+  /* Headings */
+  .heading-display {
+    @apply text-4xl lg:text-6xl font-bold tracking-tight;
+  }
+
+  .heading-xl {
+    @apply text-3xl lg:text-5xl font-bold tracking-tight;
+  }
+
+  .heading-lg {
+    @apply text-2xl lg:text-4xl font-bold tracking-tight;
+  }
+
+  .heading-md {
+    @apply text-xl lg:text-3xl font-bold;
+  }
+
+  /* Text */
+  .text-body-lg {
+    @apply text-lg lg:text-xl text-text-secondary leading-relaxed;
+  }
+
+  /* Gradients */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-blue-500 bg-clip-text text-transparent;
+  }
+
+  /* Glow Effects */
+  .glow {
+    box-shadow: 0 0 20px var(--color-primary-glow);
+  }
+
+  .glow-hover {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .glow-hover:hover {
+    box-shadow: 0 0 30px var(--color-primary-glow), 0 0 60px var(--color-primary-glow);
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: var(--color-background-secondary);
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+
+/* Circuit pattern background */
+.circuit-pattern {
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animated-gradient {
+  background: linear-gradient(
+    135deg,
+    #0a0e1a 0%,
+    #111827 25%,
+    #1f2937 50%,
+    #111827 75%,
+    #0a0e1a 100%
+  );
+  background-size: 200% 200%;
+  animation: gradient-shift 15s ease infinite;
+}
